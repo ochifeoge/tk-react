@@ -1,0 +1,138 @@
+/* src/styles/dashboardLayout.css */
+
+.navbar {
+  background: #1e293b;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+/* Left section (logo) */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #cbd5e1;
+  font-weight: 500;
+  transition: color 0.3s, border-bottom 0.3s;
+}
+
+.nav-links a.active {
+  color: #38bdf8;
+  border-bottom: 2px solid #38bdf8;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* Right side (username + logout) */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.username {
+  font-size: 0.9rem;
+  color: #f1f5f9;
+}
+
+.logout-btn {
+  background: crimson;
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.logout-btn:hover {
+  opacity: 0.8;
+}
+
+/* Hamburger toggle (hidden by default on desktop) */
+.menu-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: none;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block; /* only show hamburger on mobile */
+  }
+
+  .nav-links {
+    display: none; /* hide menu by default */
+    flex-direction: column;
+    align-items: flex-start;
+    background: #1e293b;
+    position: absolute;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    gap: 16px;
+    border-top: 1px solid #334155;
+  }
+
+  .nav-links.show {
+    display: flex; /* show when toggled */
+  }
+
+  .nav-right {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid #334155;
+    gap: 8px;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 8px 6px;
+    color: #cbd5e1;
+  }
+}
+
+.dashboard-main {
+  padding: 30px;
+  background: #f8fafc;
+  min-height: calc(100vh - 60px);
+}
+
+/* smaller devices */
+@media (max-width: 480px) {
+  .dashboard-main {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,113 @@
+/* src/styles/ticketlist.css */
+
+.ticket-list {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.ticket-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.ticket-list-header h2 {
+  font-size: 1.5rem;
+}
+
+.ticket-list-header button {
+  background: #1e293b;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.ticket-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ticket-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.ticket-card p {
+  flex: 1;
+  color: #555;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  margin-top: 0.5rem;
+}
+
+.status.open {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.status.in_progress {
+  background: #fef9c3;
+  color: #ca8a04;
+}
+
+.status.closed {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.actions button {
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.actions button:first-child {
+  background: #1d4ed8;
+  color: white;
+}
+
+.actions button:last-child {
+  background: #dc2626;
+  color: white;
+}
+
+.empty-state {
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .ticket-list-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
